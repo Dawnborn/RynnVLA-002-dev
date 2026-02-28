@@ -98,6 +98,49 @@
             },
             "console": "integratedTerminal",
             "justMyCode": false
+        },
+        {
+            "name": "LeRobot to HDF5 Conversion",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/lerobot_to_hdf5.py",
+            "args": [
+                "--lerobot_input_dir", "${workspaceFolder}/data/lerobot/single_arm_sunvisors_Walid",
+                "--hdf5_output_dir", "${workspaceFolder}/data/hdf5",
+                "--front_cam", "observation.images.wrist1",
+                "--wrist_cam", "observation.images.wrist2"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Visualize HDF5 (single episode)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/visualize_hdf5.py",
+            "args": [
+                "--hdf5_path", "${workspaceFolder}/data/hdf5/episode_000048.hdf5"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Visualize HDF5 (all episodes, max 5)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/visualize_hdf5.py",
+            "args": [
+                "--hdf5_dir", "${workspaceFolder}/data/hdf5",
+                "--max_episodes", "5"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
         }
     ]
 }
