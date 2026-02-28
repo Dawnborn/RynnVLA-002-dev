@@ -1,9 +1,9 @@
 #!/bin/bash
-apt update
-apt install libegl-dev xvfb libgl1-mesa-dri libgl1-mesa-dev libgl1-mesa-glx libstdc++6 -y
+# apt update
+# apt install libegl-dev xvfb libgl1-mesa-dri libgl1-mesa-dev libgl1-mesa-glx libstdc++6 -y
 # apt install ffmpeg libsm6 libxext6 libgl1
 export LIBGL_DRIVERS_PATH=/usr/lib/x86_64-linux-gnu/dri/
-ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /home/pai/bin/../lib/libstdc++.so.6
+# ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /home/pai/bin/../lib/libstdc++.so.6
 
 lr=5e-6
 wd=0.1

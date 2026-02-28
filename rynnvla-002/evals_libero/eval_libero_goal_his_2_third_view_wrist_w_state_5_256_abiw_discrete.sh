@@ -1,9 +1,9 @@
 #!/bin/bash
-apt update
-apt install libegl-dev xvfb libgl1-mesa-dri libgl1-mesa-dev libgl1-mesa-glx libstdc++6 -y
+# apt update
+# apt install libegl-dev xvfb libgl1-mesa-dri libgl1-mesa-dev libgl1-mesa-glx libstdc++6 -y
 # apt install ffmpeg libsm6 libxext6 libgl1
 export LIBGL_DRIVERS_PATH=/usr/lib/x86_64-linux-gnu/dri/
-ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /home/pai/bin/../lib/libstdc++.so.6
+# ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /home/pai/bin/../lib/libstdc++.so.6
 
 lr=5e-6
 wd=0.1
@@ -26,7 +26,7 @@ base_output_dir=../eval_outputs/"$task_suite"/"$exp_name"/"epoch_$epoch_num"/"$e
 mkdir -p "$base_output_dir"
 
 torchrun --nnodes=1 --nproc_per_node=1 --master_port=$((29550)) ../eval_solver_libero_discrete_w_state.py \
-    --device 2 \
+    --device 0 \
     --task_suite_name $task_suite \
     --his $his_setting \
     --no_auto_resume \
