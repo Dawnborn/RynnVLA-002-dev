@@ -100,12 +100,12 @@
             "justMyCode": false
         },
         {
-            "name": "LeRobot to HDF5 Conversion",
+            "name": "Step1: LeRobot to HDF5 Conversion",
             "type": "debugpy",
             "request": "launch",
             "program": "${workspaceFolder}/rynnvla-002/data_lerobot/lerobot_to_hdf5.py",
             "args": [
-                "--lerobot_input_dir", "${workspaceFolder}/data/lerobot/single_arm_sunvisors_Walid",
+                "--lerobot_input_dir", "${workspaceFolder}/data/lerobot/BMW_items_reverse_cam_fast_2",
                 "--hdf5_output_dir", "${workspaceFolder}/data/hdf5",
                 "--front_cam", "observation.images.wrist1",
                 "--wrist_cam", "observation.images.wrist2"
@@ -121,7 +121,22 @@
             "request": "launch",
             "program": "${workspaceFolder}/rynnvla-002/data_lerobot/visualize_hdf5.py",
             "args": [
-                "--hdf5_path", "${workspaceFolder}/data/hdf5/episode_000048.hdf5"
+                "--hdf5_path", "${workspaceFolder}/data/hdf5/episode_000000.hdf5"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step2: Extract HDF5 to Raw Data",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/extract_all_data.py",
+            "args": [
+                "--json_path", "${workspaceFolder}/rynnvla-002/data_lerobot/bmw_data.json",
+                "--output_dir", "${workspaceFolder}/data/extracted",
+                "--num_processes", "4"
             ],
             "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
             "python": "${workspaceFolder}/venv/bin/python3",
@@ -136,6 +151,81 @@
             "args": [
                 "--hdf5_dir", "${workspaceFolder}/data/hdf5",
                 "--max_episodes", "5"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step3a: Gen Conv - VLA Action Model",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/lerobot_util/action_model_conv_generation_w_2_abs_state_all_data.py",
+            "args": [
+                "--input_dir", "${workspaceFolder}/data/extracted",
+                "--his", "1",
+                "--len_action", "20",
+                "--task_name", "vla_data",
+                "--output_dir", "${workspaceFolder}/data/convs"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/lerobot_util",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step3b: Gen Conv - World Model Front",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/lerobot_util/world_model_conv_generation_w_2_abs_front_all_data.py",
+            "args": [
+                "--input_dir", "${workspaceFolder}/data/extracted",
+                "--his", "1",
+                "--task_name", "world_model_data",
+                "--output_dir", "${workspaceFolder}/data/convs"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/lerobot_util",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step3c: Gen Conv - World Model Wrist",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/lerobot_util/world_model_conv_generation_w_2_abs_wrist_all_data.py",
+            "args": [
+                "--input_dir", "${workspaceFolder}/data/extracted",
+                "--his", "1",
+                "--task_name", "world_model_data",
+                "--output_dir", "${workspaceFolder}/data/convs"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/lerobot_util",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4a: Calculate Min/Max - State",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/calculate_min_max_all_data_state.py",
+            "args": [
+                "${workspaceFolder}/data/extracted"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4a: Calculate Min/Max - Action",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/calculate_min_max_all_data_action.py",
+            "args": [
+                "${workspaceFolder}/data/extracted"
             ],
             "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
             "python": "${workspaceFolder}/venv/bin/python3",

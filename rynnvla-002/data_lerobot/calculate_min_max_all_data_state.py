@@ -67,7 +67,7 @@ def load_and_validate_action(file_path):
     """
     try:
         action_data = np.load(file_path)
-        if action_data.shape == (6,):
+        if len(action_data.shape) == 1:
             return action_data
         else:
             # 将警告和错误打印到 stderr，以免干扰 tqdm 进度条
@@ -121,7 +121,7 @@ def analyze_action_data_multithreaded(file_paths):
     print(f"{'维度':<10} | {'最小值':<20} | {'最大值':<20} | {'1% 分位数 (q01)':<20} | {'99% 分位数 (q99)':<20}")
     print("-" * 85)
     
-    for i in range(6):
+    for i in range(len(min_vals)):
         print(f"维度 {i:<5} | {min_vals[i]:<20.8f} | {max_vals[i]:<20.8f} | {q01_vals[i]:<20.8f} | {q99_vals[i]:<20.8f}")
     
     print("-" * 85)
