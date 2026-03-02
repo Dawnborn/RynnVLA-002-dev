@@ -47,9 +47,9 @@ if __name__ == "__main__":
     # 3. 解析命令行参数
     args = parser.parse_args()
 
-    # 4. 移除 data_type 循环，直接使用命令行参数
     processes = []
-    all_ranks = 32  # 总进程数
+    all_ranks = torch.cuda.device_count() or 1
+    print(f"Detected {all_ranks} GPU(s), launching {all_ranks} process(es).")
     for i in range(all_ranks):
         # 5. 将解析到的新参数传递给 run_script 函数
         p = Process(target=run_script, args=(i, all_ranks, args.input_file, args.output_dir, args.resolution, args.tokenizer_path))

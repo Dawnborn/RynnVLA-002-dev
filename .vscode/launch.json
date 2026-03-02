@@ -231,6 +231,113 @@
             "python": "${workspaceFolder}/venv/bin/python3",
             "console": "integratedTerminal",
             "justMyCode": false
+        },
+        {
+            "name": "Step4b-1: Tokenize VLA Data",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/pretoken_lerobot_state.py",
+            "args": [
+                "--input_file", "${workspaceFolder}/data/convs/libero_vla_data_his_1_train_img_state_abs_ck_1_256.json",
+                "--output_dir", "${workspaceFolder}/data/tokens/vla_data",
+                "--resolution", "256",
+                "--tokenizer_path", "${workspaceFolder}/rynnvla-002/ckpts/models--Alpha-VLLM--Lumina-mGPT-7B-768/snapshots/9624463a82ea5ce814af9b561dcd08a31082c3af"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-2: Concat VLA Records",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/concate_record.py",
+            "args": [
+                "--sub_record_dir", "${workspaceFolder}/data/tokens/vla_data",
+                "--save_path", "${workspaceFolder}/data/tokens/vla_data/record.json"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-3: Tokenize World Model Front",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/pretoken_lerobot.py",
+            "args": [
+                "--input_file", "${workspaceFolder}/data/convs/libero_world_model_data_his_1_train_a2i_512_abs_front_all_data.json",
+                "--output_dir", "${workspaceFolder}/data/tokens/world_model_data_front",
+                "--resolution", "256",
+                "--tokenizer_path", "${workspaceFolder}/rynnvla-002/ckpts/models--Alpha-VLLM--Lumina-mGPT-7B-768/snapshots/9624463a82ea5ce814af9b561dcd08a31082c3af"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-4: Concat World Model Front Records",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/concate_record.py",
+            "args": [
+                "--sub_record_dir", "${workspaceFolder}/data/tokens/world_model_data_front",
+                "--save_path", "${workspaceFolder}/data/tokens/world_model_data_front/record.json"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-5: Tokenize World Model Wrist",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/pretoken_lerobot.py",
+            "args": [
+                "--input_file", "${workspaceFolder}/data/convs/libero_world_model_data_his_1_train_a2i_512_abs_wrist_all_data.json",
+                "--output_dir", "${workspaceFolder}/data/tokens/world_model_data_wrist",
+                "--resolution", "256",
+                "--tokenizer_path", "${workspaceFolder}/rynnvla-002/ckpts/models--Alpha-VLLM--Lumina-mGPT-7B-768/snapshots/9624463a82ea5ce814af9b561dcd08a31082c3af"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-6: Concat World Model Wrist Records",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/concate_record.py",
+            "args": [
+                "--sub_record_dir", "${workspaceFolder}/data/tokens/world_model_data_wrist",
+                "--save_path", "${workspaceFolder}/data/tokens/world_model_data_wrist/record.json"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        },
+        {
+            "name": "Step4b-7: Merge All Token Records",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/rynnvla-002/data_lerobot/concate_multi_record.py",
+            "args": [
+                "--input_files",
+                "${workspaceFolder}/data/tokens/vla_data/record.json",
+                "${workspaceFolder}/data/tokens/world_model_data_front/record.json",
+                "${workspaceFolder}/data/tokens/world_model_data_wrist/record.json",
+                "--output_file", "${workspaceFolder}/data/concate_tokens/lerobot_all.json"
+            ],
+            "cwd": "${workspaceFolder}/rynnvla-002/data_lerobot",
+            "python": "${workspaceFolder}/venv/bin/python3",
+            "console": "integratedTerminal",
+            "justMyCode": false
         }
     ]
 }
